@@ -1,1 +1,1 @@
-Welcome to the youronlineshop wiki!
+There is a developer manual in progres. Go Developer Manual.
