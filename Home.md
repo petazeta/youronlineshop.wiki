@@ -1,1 +1,1 @@
-There is a developer manual in progres. Go Developer Manual.
+There is a developer manual in progres. Go Developers Manual.
