@@ -13,18 +13,22 @@ There isn't any other themes available. You can modify yourself some of the page
 You just can change address fields (add, remove or modify) by changing them at the database table addresses. Some address fields comes at usersdata table and (I think) it also works for that table.
 
 - **How can I change user names, passwords and privileges?**
+
 There isn't a straight forward way for doing it (except by acquiring [Dbmanager](http://youronlineshop.sourceforge.net/dbmanager/)). But you can make that changes directly at the database (table users).
 
 For the privileges: those comes with a relationship between table users and table users_userstypes. So you would have to establish that relationship through the links table:
 Look for the link relationship_id: 4 and parent_id: (user id). Then edit that link with the correspondent child_id of the table users_userstypes (or add the link if isn't there)
 
-- **How can I change page text that isn't editable by web administrator?**
+- **How can I change page text content that isn't editable by web administrator?**
+
 There are some text content that is at the database and some that is at the templates or "documentparts". For that in the database: look at the table "domelements".
 
 - **How can I link some page content (Short link)?**
-There isn't a way to get an URL that will directly bring to a page content. Also Page browser History doesn't record the page. That could be a problem for indexing the page for bots.
+
+There isn't a way to get an URL that would directly bring to a page content. Also Page browser History doesn't record the page. That could be a problem for indexing the page for bots.
 
 - **How can I contact for more information?**
+
 Use [sourceforge forums](https://sourceforge.net/p/youronlineshop/discussion/?source=navbar).
 
 # Quick Start guide (Developers)
@@ -52,7 +56,7 @@ Index.php is the beginning file. Files are just ".php" but actually most of then
 
 Some page content filling is in nested way: so sometimes the references must be well researched before giving a straight resolution. Sometimes we are filling a template with another template that is inside or comes with some other template and so on.
 
-# Developer manual (Advanced)
+# Developers manual (Advanced)
 
 ## 1. Prolog
 
@@ -78,7 +82,7 @@ thisElement and thiNode are utilized serveral times. You will be familiar with t
 
 Lets finish this introduction now. You will know more about these "javascript objects" in the next chapter.
 
-## 3.The data node structure and the template system
+## 3. The data node structure and the template system
 
 Javascript objects are used here as nodes that contains information. The node structure is like a tree: there is a root and then branches. It is similar to the dom structure but meanwhile the dom has to do just with the document view, our node structure will deal with data. That increases the level of complexity of the tree. Now, parents can't have just any node as a child but for example: a node parent "user", will not have childs like "items". "Orders" will have childs like "items" and "users" could have childs like "orders".
 
