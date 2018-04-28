@@ -1,6 +1,6 @@
 - **How could I change the page header background?**
 
-If you look into [includes/documentparts/top.php](https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/top.php) you will see the styling class "topimage". So look into the css [includes/css/main.css](https://github.com/petazeta/youronlineshop/blob/master/includes/css/main.css) and find it. Then you either change the css or change the top.php document.
+If you look into [includes/documentparts/top.php](https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/top.php), you will see the styling class "topimage". So look into the css [includes/css/main.css](https://github.com/petazeta/youronlineshop/blob/master/includes/css/main.css) and find it. Then you either change the css or change the top.php document.
 
 - **How could I change the page default theme?**
 
