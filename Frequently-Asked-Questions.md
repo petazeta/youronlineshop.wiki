@@ -1,10 +1,11 @@
+
 - **How could I change the page header background?**
 
 If you look into [includes/documentparts/top.php](https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/top.php), you will see the styling class "topimage". So look into the css [includes/css/main.css](https://github.com/petazeta/youronlineshop/blob/master/includes/css/main.css) and find it. Then you either change the css or change the top.php document.
 
 - **How could I change the logo at the right column?**
 
-You have to do it manually by changing file: images/logo.png and/or file [includes/documentparts/logo.php](https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/logo.php). And for the browser icon: favicon.ico.
+You must do it manually by changing file: images/logo.png and/or file [includes/documentparts/logo.php](https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/logo.php). And for the browser icon: favicon.ico.
 
 - **How could I change the page default theme?**
 
@@ -12,7 +13,7 @@ There isn't any other themes available. You can modify yourself some of the page
 
 - **How can I add or change fields to the address?**
 
-You just can change address fields (add, remove or modify) by changing them at the database table addresses. Some address fields comes at usersdata table and it also works for that table.
+You just change the address fields (add, remove or name modification) at the database table addresses. Some of the address fields comes from usersdata table.
 
 - **How can I change users names, passwords and privileges?**
 
@@ -27,7 +28,7 @@ There are some text content that is at the database and some that is at the temp
 
 - **How can I get a link of some inside page content?**
 
-There isn't a way to get an URL that would directly bring to a page content. Also Page browser History doesn't record the page movements. That could be a problem for indexing the page for bots.
+There isn't a way to get an URL that would directly bring to a page content. Also Page browser History doesn't record the page movements. That could be a problem for bots to indexing the page.
 
 - **How can I contact for more information?**
 
