@@ -2,6 +2,10 @@
 
 If you look into [includes/documentparts/top.php](https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/top.php), you will see the styling class "topimage". So look into the css [includes/css/main.css](https://github.com/petazeta/youronlineshop/blob/master/includes/css/main.css) and find it. Then you either change the css or change the top.php document.
 
+- **How could I change the logo at the right column?**
+
+You have to do it manually by changing file: images/logo.png and/or file [includes/documentparts/logo.php](https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/logo.php). And for the browser icon: favicon.ico.
+
 - **How could I change the page default theme?**
 
 There isn't any other themes available. You can modify yourself some of the page look by editing the css and/or changing files at documentparts and templates folders. Look after the scripts that comes into **data-js** element attribute and the **script** elements so they are defining web behavior and filling elements. Specially look after the templates scripts position, so the script element position is related to the element it works with.
