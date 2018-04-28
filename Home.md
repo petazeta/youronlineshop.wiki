@@ -1,1 +1,1 @@
-## Start at: [F.A.Q.](https://github.com/petazeta/youronlineshop/wiki/Quick-Start-guide-(Developers)) or [Quick Start guide (Developers)](https://github.com/petazeta/youronlineshop/wiki/Quick-Start-guide-(Developers))
+## Start at: [F.A.Q.](https://github.com/petazeta/youronlineshop/wiki/Quick-Start-guide-(Developers)) or [Quick Start Guide (Developers)](https://github.com/petazeta/youronlineshop/wiki/Quick-Start-Guide-(Developers))
