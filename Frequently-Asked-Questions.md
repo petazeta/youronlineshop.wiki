@@ -8,7 +8,7 @@ There isn't any other themes available. You can modify yourself some of the page
 
 - **How can I add or change fields to the address?**
 
-You just can change address fields (add, remove or modify) by changing them at the database table addresses. Some address fields comes at usersdata table and (I think) it also works for that table.
+You just can change address fields (add, remove or modify) by changing them at the database table addresses. Some address fields comes at usersdata table and it also works for that table.
 
 - **How can I change users names, passwords and privileges?**
 
