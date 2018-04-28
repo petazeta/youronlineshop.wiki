@@ -10,7 +10,7 @@ There isn't any other themes available. You can modify yourself some of the page
 
 You just can change address fields (add, remove or modify) by changing them at the database table addresses. Some address fields comes at usersdata table and (I think) it also works for that table.
 
-- **How can I change user names, passwords and privileges?**
+- **How can I change users names, passwords and privileges?**
 
 There isn't a straight forward way for doing it (except by acquiring [Dbmanager](http://youronlineshop.sourceforge.net/dbmanager/)). But you can make that changes directly at the database (table users).
 
@@ -21,10 +21,10 @@ Look for the link relationship_id: 4 and parent_id: (user id). Then edit that li
 
 There are some text content that is at the database and some that is at the templates or "documentparts". For that in the database: look at the table "domelements".
 
-- **How can I link some page content (Short link)?**
+- **How can I get a link of some inside page content?**
 
-There isn't a way to get an URL that would directly bring to a page content. Also Page browser History doesn't record the page. That could be a problem for indexing the page for bots.
+There isn't a way to get an URL that would directly bring to a page content. Also Page browser History doesn't record the page movements. That could be a problem for indexing the page for bots.
 
 - **How can I contact for more information?**
 
-Use [sourceforge forums](https://sourceforge.net/p/youronlineshop/discussion/?source=navbar).
+*USE* [SOURCEFORGE FORUMS](https://sourceforge.net/p/youronlineshop/discussion/?source=navbar).
