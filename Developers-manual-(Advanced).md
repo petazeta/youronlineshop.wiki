@@ -9,9 +9,9 @@ This code is a lot about templates. You will find templates several times at the
 
 Lets see an example:
 
-https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/menus.php
+["domelement" template at includes/documentparts/menus.php](https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/menus.php)
 
-This is the template that is been used to show each "paragraph" at the central content of the page. The main subject here is about the "span" tag. The span is filled in with the proper content `thisNode...` or with a default value that comes when element is void `websections...`.
+Looking just at the **template "domelementtp"**, this is the template that is been used to show each "paragraph" at the central content of the page. The main subject here is about the "span" tag. The span is filled in with the proper content `thisNode...` or with a default value that comes when element is void `websections...`.
 The code bellow has to do with the administration area and makes the span content editable for web administrator. Lets forget that last thing by now.
 
 Looking at the template we note that there are code inside the span attribute "data-js" and in a script tag. These are the two ways of inserting javascript code in a templete. Each way has its adventages an inconvenients. We will discuss about that later on.
@@ -36,7 +36,7 @@ The menus in the middle navigation bar are the name of what we have called "docu
 
 In this case we have chosen to have a root for the documents (menus) to improve the management of them (elements that have parents can be ordered and be managed much better than without). So first of all we load the root document (menu). Once the root document is loaded we load its children and then display their names at the navigation bar.
 
-https://github.com/petazeta/youronlineshop/blob/master/temp/menus.php
+[includes/documentparts/menus.php](https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/menus.php)
 
 This is the whole thing that displays the menus nav, displays de their content when clicking at some menu, adds the administration buttons when web administrator logs and perform some actions to assure that the selected menu (document) is exactly what is showed at the central part of the web.
 
@@ -106,7 +106,7 @@ I understand it is not so easy for first time to understand everything is showed
 
 Lets look at the templates code at:
 
-https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/menus.php
+[includes/documentparts/menus.php](https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/menus.php)
 
 First, there is the menu template. At the template the first we get is a span element. That is the wrapping thing of the menu. It has the class "adminlauncher adminsinglelauncher". Those classes purpose is to enable administration buttons to show at mouseover at the menu.
 
@@ -135,7 +135,7 @@ As you should have noticed, until now we haven't mentioned any php code. That is
 
 The node object definition is:
 
-https://github.com/petazeta/youronlineshop/blob/master/includes/javascript/nodes.js
+[includes/javascript/nodes.js](https://github.com/petazeta/youronlineshop/blob/master/includes/javascript/nodes.js)
 
 **Node properties:**
 
@@ -155,7 +155,7 @@ This method is mostly used to fulfill the requester form (the one that holds the
 
 This is the generic form:
 
-https://github.com/petazeta/youronlineshop/blob/master/includes/templates/formgeneric.php
+[includes/templates/formgeneric.php](https://github.com/petazeta/youronlineshop/blob/master/includes/templates/formgeneric.php)
 
 As you see the actions are fulfilling the json input with the parents node (json formated).
 
@@ -174,8 +174,8 @@ Sends the form and load the resulting json objet at the actual node: node.loadfr
 ### load and loadasc methods
 
 These methos copy the data from a node inside anoter. Meanwhile load inserts the data of the descendent nodes loadasc insert the data for the ascendent ones. There is an example of it at:
-https://github.com/petazeta/youronlineshop/blob/master/includes/templates/formgeneric.php
-loadasc allows a number argument that will limit the number of ascendent nodes loaded.
+[includes/templates/formgeneric.php](https://github.com/petazeta/youronlineshop/blob/master/includes/templates/formgeneric.php)
+"loadasc" function allows a number argument that will limit the number of ascendent nodes loaded.
 
 ### addEventListener method (removeEventListener)
 
@@ -189,17 +189,17 @@ The first one is for NodeMale to get one of its relationship by giving the name 
 
 ## 6. The index.php.
 
-https://github.com/petazeta/youronlineshop/blob/master/index.php
+[index.php](https://github.com/petazeta/youronlineshop/blob/master/index.php)
 
 The index.php file is the one where everything begins. So we must look at it carefully. Looking at the body we first vew the inclusion of the templates. We include them at first so there will be accesible for the program. Then two templates are append at the body. These are tow forms that are generic and will be used as a recurse at the database requests.
 
-https://github.com/petazeta/youronlineshop/blob/master/includes/templates/formgeneric.php
+[includes/templates/formgeneric.php](https://github.com/petazeta/youronlineshop/blob/master/includes/templates/formgeneric.php)
 
 The code action at the form is to set the input value to the node and its parents. So with this information we will be able send a request to load the node children or to modify the node at the database.
 
 Next action is laoding the data tree of websections and its asociated domelements. With that information we will be able to fill some elements of the document. Next we show an advert messenge to notice we are loading crucial information so nothing will work till this action is done. Then we add a listener to the loading procedure at websectionsroot to hide this advert.
 
-The myalert var is created so we will be able to reuse it to prompt new messanges or we will create new Alert objects. The alert object definition is at the https://github.com/petazeta/youronlineshop/blob/master/includes/javascript/alert.js script.
+The myalert var is created so we will be able to reuse it to prompt new messanges or we will create new Alert objects. The alert object definition is at the [includes/javascript/alert.js](https://github.com/petazeta/youronlineshop/blob/master/includes/javascript/alert.js) script.
 
 Then the webuser var is created. This var will stand for all the sesion. And we will use it to check information about the user, mostly if the user is web administrator or order administrator.
 
@@ -215,13 +215,13 @@ Lets see about them.
 
 Following in secuence we have at index.php the inclusion of top.php:
 
-https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/top.php
+[includes/documentparts/top.php](https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/top.php)
 
 This hasn't any code, just the inclusion of another files. The last one inclusion is menus.php that we have already discussed about. The others are "toph1.php" and "toph2.php". Those are the title and subtitle of the page. Lets see them:
 
 ### toph1.php and tph2.php
 
-https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/toph1.php
+[includes/documentparts/toph1.php](https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/toph1.php)
 
 We see three elements: One is the "div" at the beggining, the next one the "template" and the last one is the "script". The script isn't inside any template so it will be executed on page loading. Lets look at it.
 
@@ -237,19 +237,19 @@ Extension .php at toph1 and toph2 could be omited as there is no php instruction
 
 ### middle.php
 
-https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/middle.php
+[includes/documentparts/middle.php](https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/middle.php)
 
 It is the next inclusion at index. It has some document parts and the inclusions of more document parts. The script at the bottom makes some redistributions of the elements of the page to fit better at smart phone screems.
 
 ### left.php
 
-https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/left.php
+[includes/documentparts/left.php](https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/left.php)
 
 That is the left column. It includes the catalogbox file.
 
 ### catgbox.php
 
-https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/catgbox.php
+[includes/documentparts/catgbox.php](https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/catgbox.php)
 
 Whe have some document parts and inside some templates. And then at the botom there is a "script".
 
@@ -259,12 +259,12 @@ Plus filling the category name throgh the "category template" it sets the onclic
 
 ### catalog.php
 
-https://github.com/petazeta/youronlineshop/blob/master/includes/templates/catalog.php
+[includes/templates/catalog.php](https://github.com/petazeta/youronlineshop/blob/master/includes/templates/catalog.php)
 
 We got to show the flaps (subcategories). That is for thisNode.refreshChildrenView(thisElement, thisElemen...
 It fill the container "div" style="dis... with the flap template and then select first flap so the items of the flap (the products) will be showed.
 
-The flap template fill the flap text content ("a" tag) and sets the onclick operation. That will be loading the items then refreshing about the item template: items.refreshChildrenView(). Notice we set the container and the template in advance to call refreshChildrenView.
+The flap template fill the flap text content ("a" tag) and sets the onclick operation. That will be loading the items then refreshing about the item template: `items.refreshChildrenView()`. Notice we set the container and the template in advance to call refreshChildrenView.
 
 The item template performs a row and fill the elements about the item properties. Lets skeep the part about the image that uploads an image by now.
 
@@ -274,19 +274,19 @@ The button add item calls the cart procedure "additem".
 
 ### center.php
 
-https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/left.php
+[includes/documentparts/left.php](https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/left.php)
 
 That is the center part. Here it is the element centralcontent that will be the container of the main content of the page.
 
 ### right.php
 
-https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/right.php
+[includes/documentparts/right.php](https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/right.php)
 
 That includes:
 
 ### logbox.php
 
-https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/logbox.php
+[includes/documentparts/logbox.php](https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/logbox.php)
 
 Again the same structure: div, template, script.
 
@@ -294,11 +294,11 @@ This template has some dificulty cause it contents change depending on user stat
 
 User object script:
 
-https://github.com/petazeta/youronlineshop/blob/master/includes/javascript/user.js
+[includes/javascript/user.js](https://github.com/petazeta/youronlineshop/blob/master/includes/javascript/user.js)
 
 ### cartbox.php
 
-https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/cartbox.php
+[includes/documentparts/cartbox.php](https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/cartbox.php)
 
 Again we got the same structure: "div" element, "template" and "script". Script is runing independently (no template) so the var mycart is being a global one. We will be able to access it later. We remind there are already some global vars we should take in account: websectionsroot, myalert, webuser and mycart.
 
@@ -309,7 +309,7 @@ The itemlisttp template is the row that is printed (appended) for each cart item
 The next is about the checkout button. Fill the label for the checkout button. And set the clickon to the mycart.tocheckout function.
 
 This is the cart object definition:
-https://github.com/petazeta/youronlineshop/blob/master/includes/javascript/cart.js
+[includes/javascript/cart.js](https://github.com/petazeta/youronlineshop/blob/master/includes/javascript/cart.js)
 
 ### Other parts
 
