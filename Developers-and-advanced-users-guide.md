@@ -1,4 +1,4 @@
-#Frequently Asked Questions
+# Frequently Asked Questions
 
 - **How could I change the page header background?**
 
@@ -27,7 +27,7 @@ There isn't a way to get an URL that will directly bring to a page content. Also
 - **How can I contact for more information?**
 Use [sourceforge forums](https://sourceforge.net/p/youronlineshop/discussion/?source=navbar).
 
-#Quick Start guide (Developers)
+# Quick Start guide (Developers)
 
 These are some advices so you can start acting with the code quickly.
 
@@ -52,7 +52,7 @@ Index.php is the beginning file. Files are just ".php" but actually most of then
 
 Some page content filling is in nested way: so sometimes the references must be well researched before giving a straight resolution. Sometimes we are filling a template with another template that is inside or comes with some other template and so on.
 
-#Developer manual (Advanced)
+# Developer manual (Advanced)
 
 ## 1. Prolog
 
