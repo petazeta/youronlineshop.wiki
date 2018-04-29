@@ -1,1 +1,1 @@
-YOS Easy Ajax WYSIWYG Shopping Cart
+Easy Ajax WYSIWYG Shopping Cart
