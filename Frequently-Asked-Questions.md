@@ -10,6 +10,12 @@ You must do it manually by changing file: images/logo.png and/or file [includes/
 
 There isn't any other themes available. You can modify yourself some of the page look by editing the css and/or changing files at [includes/documentparts](https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/) and [includes/templates](https://github.com/petazeta/youronlineshop/blob/master/includes/templates/) folders. Look after the scripts that comes into **data-js** element attribute and the **script** elements so they are defining web behavior and filling elements. Specially look after the templates scripts position, so the script element position is related to the element it works with.
 
+- **How can I give text formatting to the pages at the menus?**
+
+There isn't a tool for that purpose but you can format text with some word editor and copy-paste it. The web browser holds the text format and introduce it in HTML form. That also works for coping content from web pages.
+
+For mastering the HTML content you must edit it directly at the database (table documents).
+
 - **How can I add or change fields to the address?**
 
 You just change the address fields (add, remove or name modification) at the database table addresses. Some of the address fields comes from usersdata table.
