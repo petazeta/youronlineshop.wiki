@@ -1,6 +1,6 @@
 ## Your Online Shop System Wiki
 
-[YOS](./images/icon.png)
+![YOS](./images/icon.png "YOS")
 
 ##### Table of Contents  
 [Installation insctructions](./Installation-insctructions)
