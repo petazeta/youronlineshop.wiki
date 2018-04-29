@@ -1,3 +1,5 @@
+**This work is still in progress...**
+
 ## 1. Prolog
 
 The YOS software importance is about its architecture. That has to do with its core or engine.
@@ -5,7 +7,7 @@ It doesn't matter very much that the system implements an online shop system. It
 
 ## 2. Introduction
 
-This code is a lot about templates. You will find templates several times at the code. Tag "template" is used and its content has to do with the document layout, database elements associated to the contents and with the dom element behavior. That's a great thing so yo can manage the programming work flow by modules. Another great thing of the soft is that you don't need to touch the back-end (php) to create or modify the application. Everything you need is made at the front-end (javascript/browser). Once the web is loaded for the browser there is no reason to connect to the server (back-end) again except to make database requests. And those are made hidden through Ajax so user didn't even notice about it. The result is a web that behaves like a desktop app.
+This code is a lot about templates. You will find templates several times at the code. Tag "template" is used and its content has to do with the document layout, database elements associated to the contents and with the dom element behavior. That's a great thing so yo can manage the programming work flow by modules. Another great thing of the soft is that you don't need to touch the back-end (php) to create or modify the application. Everything you need is made at the front-end (javascript/browser). Once the web is loaded for the browser there is no reason to connect to the server (back-end) again except to make database requests. And those are made hidden through Ajax so user didn't even notice about it. The result is a web that behaves like a desktop app. Data transfers between front and back end are JSON wrapped.
 
 Lets see an example:
 
