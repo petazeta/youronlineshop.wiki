@@ -12,7 +12,7 @@ There isn't any other themes available. You can modify yourself some of the page
 
 - **How can I give text formatting to the pages at the menus?**
 
-There isn't a tool for that purpose but you can format text with some word editor and copy-paste it. The web browser holds the text format and introduce it in HTML form. That also works for coping content from web pages.
+There isn't a tool for that purpose but you can format text with some word editor and copy-paste it. The web browser holds the text formatting and introduce it in HTML form. That also works for coping content from web pages.
 
 For mastering the HTML content you must edit it directly at the database (table documents).
 
