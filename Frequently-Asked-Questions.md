@@ -18,9 +18,9 @@ You just change the address fields (add, remove or name modification) at the dat
 
 There isn't a straight forward way for doing it (but [Dbmanager](http://youronlineshop.sourceforge.net/dbmanager/) would help). But you can make that changes directly at the database: table "users".
 
-For the privileges: those comes with a relationship between table users and table users_userstypes. So you would have to establish that relationship through the "links" table:
+For the privileges: those comes with a relationship between table users and table users_userstypes. So you would have to establish that relationship through the "links" table: 
 
-Look for the link: relationship_id: 4 and parent_id: (user id). Then edit that link with the correspondent child_id of the table users_userstypes (or add the link if isn't there).
+Look for the link: relationship_id: 4 and parent_id: (user id). Then edit that link with the correspondent child_id of the table users_userstypes (or add the link if it isn't there).
 
 - **How can I change page text content that isn't editable by web administrator?**
 
@@ -28,8 +28,8 @@ There are some text content that is at the database and some that is at the temp
 
 - **How can I get a link of some inside page content?**
 
-There isn't a way to get an URL that would directly bring to a page content. Also page browser History doesn't record the page movements. That could be a problem for bots to indexing the page.
+There isn't a way to get an URL that would directly bring to a page content. Also page browser History doesn't record the page movements. That could be a problem for bots to index the page.
 
 - **How can I contact for more information?**
 
-*USE* [SOURCEFORGE FORUMS](https://sourceforge.net/p/youronlineshop/discussion/?source=navbar).
+**USE** [SOURCEFORGE FORUMS](https://sourceforge.net/p/youronlineshop/discussion/?source=navbar).
