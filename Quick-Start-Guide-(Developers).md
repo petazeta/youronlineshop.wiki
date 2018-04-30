@@ -22,3 +22,7 @@ Index.php is the beginning file. Files at documentparts and templates folder are
 Some page content fillings are in nested way: so sometimes the references must be well researched before giving a straight resolution. Sometimes we are filling a template with another template that is inside or comes with some other template and so on.
 
 You would find `thisNode` and `thisElement` vars several times at the templates scripts. thisNode is a javascript object that usually contains the information to fill in with (or it is a parent of it) and is related to a database record (row). And thisElement is (refers) a Dom element. When the script comes inside the "data-js" element attribute: then thisElement is this one, and when it comes in a "script" element: then it is the element above.
+
+Next: [Developers Manual (Advanced)](./Developers-Manual-(Advanced))
+
+Previous: [Frequently Asked Questions](./Frequently-Asked-Questions.md)

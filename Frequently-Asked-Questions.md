@@ -39,3 +39,5 @@ There isn't a way to get an URL that would directly bring to a page content. Als
 - **How can I contact for more information?**
 
 **USE** [SOURCEFORGE FORUMS](https://sourceforge.net/p/youronlineshop/discussion/?source=navbar).
+
+Next: [Quick Start Guide (Developers)](./Quick-Start-Guide-(Developers)) &nbsp;&nbsp;&nbsp; Previous: [Getting Started](./Getting-Started)

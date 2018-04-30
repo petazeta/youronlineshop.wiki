@@ -7,4 +7,5 @@
 * [Getting Started](./Getting-Started.md)
 * [Frequently Asked Questions](./Frequently-Asked-Questions.md)
 * [Quick Start Guide (Developers)](./Quick-Start-Guide-(Developers))
-* [Developers manual (Advanced)](./Developers-manual-(Advanced))
+* [Developers Manual (Advanced)](./Developers-Manual-(Advanced))
+* [Online Demo](http://youronlineshop.sourceforge.net/yos/)
