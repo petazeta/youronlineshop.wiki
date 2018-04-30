@@ -316,3 +316,5 @@ This is the cart object definition:
 ### Other parts
 
 We have cover most of the web page parts or blocks that comes at first load. The rest is about the login, the administration facilities, the order administration and the checkout process.
+
+Previous: [Quick Start Guide (Developers)](./Quick-Start-Guide-(Developers))

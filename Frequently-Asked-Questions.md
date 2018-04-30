@@ -40,4 +40,6 @@ There isn't a way to get an URL that would directly bring to a page content. Als
 
 **USE** [SOURCEFORGE FORUMS](https://sourceforge.net/p/youronlineshop/discussion/?source=navbar).
 
-Next: [Quick Start Guide (Developers)](./Quick-Start-Guide-(Developers)) &nbsp;&nbsp;&nbsp; Previous: [Getting Started](./Getting-Started)
+Next: [Quick Start Guide (Developers)](./Quick-Start-Guide-(Developers))
+
+Previous: [Getting Started](./Getting-Started)
