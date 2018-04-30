@@ -22,7 +22,7 @@ You just change the address fields (add, remove or name modification) at the dat
 
 - **How can I change users names, passwords and privileges?**
 
-There isn't a straight forward way for doing it (but [Dbmanager](http://youronlineshop.sourceforge.net/dbmanager/) would help). But you can make that changes directly at the database: table "users".
+There isn't a straight forward way for doing it (except if you got [Dbmanager](http://youronlineshop.sourceforge.net/dbmanager/)). But you can make that changes directly at the database: table "users".
 
 For the privileges: those comes with a relationship between table users and table users_userstypes. So you would have to establish that relationship through the "links" table: 
 
