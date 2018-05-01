@@ -20,6 +20,10 @@ For mastering the HTML content you must edit it directly at the database (table 
 
 You just change the address fields (add, remove or name modification) at the database table addresses. Some of the address fields comes from usersdata table.
 
+- **How can I change the site language?**
+
+You must do it yourself by changing text content through out the web administrator login, some database records at domelements tabla y the rest would be text in the files.
+
 - **How can I change users names, passwords and privileges?**
 
 There isn't a straight forward way for doing it (except if you got [Dbmanager](http://youronlineshop.sourceforge.net/dbmanager/)). But you can make that changes directly at the database: table "users".
