@@ -4,4 +4,4 @@
 * [Quick Start Guide (Developers)](./Quick-Start-Guide-(Developers))
 * [Developers Manual (Advanced)](./Developers-Manual-(Advanced))
 * [Online Demo](http://youronlineshop.sourceforge.net/yos/)
-* [Youtube Demo](./Web-Administration-Demo-Video)
+* [YouTube Demo](./Web-Administration-Demo-Video)
