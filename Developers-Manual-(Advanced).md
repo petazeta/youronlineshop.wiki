@@ -87,7 +87,7 @@ Lets see the scheme:
 
 Object nodes of type male will have relationships and female nodes will have children. And at the oposit way: male nodes will get to parentNodes and female ones will get to partnerNodes. This is the terminology used for the node structure.
 
->**Tip:** In the premium version of the software there is a tool for managing the database called "dbmanager". With this tool you can watch the relationships between elements. It is a good exercise for better understunding the nodes structure.
+>**Tip:** You can watch the relationships between elements through out [BbManager Demo](http://youronlineshop.sourceforge.net/dbmanager/demo). It is a good exercise for better understunding the nodes structure.
 
 **To load an element (node) we get the father and mother and then we can load it through out that relationship**. But is there no father for the root node, cause it is the root, but we can make it just with the mother: The mother holds the **childtable name** and we need that information for the database request. Once we have the parents nodes (or the mother in this situation) we sent this data (json wraped) to the php requester file and Bingo!, that is the root. But for the php requester to know exactly what to do we have to tell it the action that in this case is "load root". This action just need the table name becouse *it will return the node of that table that has no parent link*: the root node.
 
