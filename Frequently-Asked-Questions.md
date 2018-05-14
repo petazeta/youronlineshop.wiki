@@ -26,11 +26,7 @@ You must do it yourself by changing text content through out the web administrat
 
 - **How can I change users names, passwords and privileges?**
 
-There isn't a straight forward way for doing it (except if you got [Dbmanager](http://youronlineshop.sourceforge.net/dbmanager/)). But you can make that changes directly at the database: table "users".
-
-For the privileges: those comes with a relationship between table users and table users_userstypes. So you would have to establish that relationship through the "links" table: 
-
-Look for the link: relationship_id: 4 and parent_id: (user id). Then edit that link with the correspondent child_id of the table users_userstypes (or add the link if it isn't there).
+The more straight forward way for doing it is through [Dbmanager](http://youronlineshop.sourceforge.net/dbmanager/)). Click database table "users" and change it. For privileges get to "userstypes" relationship.
 
 - **How can I change page text content that isn't editable by web administrator?**
 
@@ -38,7 +34,14 @@ There are some text content that is at the database and some that is at the temp
 
 - **How can I get a link of some inside page content?**
 
-There isn't a way to get an URL that would directly bring to a page content. Also page browser History doesn't record the page movements. That could be a problem for bots to index the page.
+There isn't a way to get an external URL that would directly bring to a page content. For internal purpose use a code like this:
+
+`
+<script> 
+  var launcher=new NodeMale(); 
+  launcher.refreshView(document.getElementById("container_id"), "includes/templates/template-content.php");
+</script>
+`
 
 - **How can I contact for more information?**
 
