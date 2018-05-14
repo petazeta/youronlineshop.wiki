@@ -39,7 +39,7 @@ There isn't a way to get an external URL that would directly bring to a page con
 ```
 <script> 
   var launcher=new NodeMale(); 
-  launcher.refreshView(document.getElementById("container_id"), "includes/templates/template-content.php");
+  launcher.refreshView(document.getElementById("container_id"), "includes/templates/your-content.php");
 </script>
 ```
 
