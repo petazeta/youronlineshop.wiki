@@ -26,7 +26,7 @@ You must do it yourself by changing text content through out the web administrat
 
 - **How can I change users names, passwords and privileges?**
 
-The more straight forward way for doing it is through [Dbmanager](http://youronlineshop.sourceforge.net/dbmanager/)). Click database table "users" and change it. For privileges get to "userstypes" relationship.
+The more straight forward way for doing it is through [Dbmanager](http://youronlineshop.sourceforge.net/dbmanager/). Click database table "users" and change it. For privileges get to "userstypes" relationship.
 
 - **How can I change page text content that isn't editable by web administrator?**
 
@@ -36,12 +36,12 @@ There are some text content that is at the database and some that is at the temp
 
 There isn't a way to get an external URL that would directly bring to a page content. For internal purpose use a code like this:
 
-`
+```
 <script> 
   var launcher=new NodeMale(); 
   launcher.refreshView(document.getElementById("container_id"), "includes/templates/template-content.php");
 </script>
-`
+```
 
 - **How can I contact for more information?**
 
