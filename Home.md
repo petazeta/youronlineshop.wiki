@@ -2,12 +2,14 @@
 
 ![YOS](./images/icon.png "YOS")
 
-##### Table of Contents  
+##### Table of Contents
+
 * [Installation insctructions](./Installation-insctructions)
 * [Getting Started](./Getting-Started)
 * [Frequently Asked Questions](./Frequently-Asked-Questions)
 * [Quick Start Guide (Developers)](./Quick-Start-Guide-(Developers))
 * [Developers Manual (Advanced)](./Developers-Manual-(Advanced))
-* [Online Demo](http://youronlineshop.sourceforge.net/yos/)
+* [Online Demo](./Online-Demo)
 * [YouTube Demo](./Web-Administration-Demo-Video)
+* [Get it live](http://youronlineshop.sourceforge.net/shop/)
 * [Help Forums](https://sourceforge.net/p/youronlineshop/discussion/)
