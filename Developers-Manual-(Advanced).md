@@ -7,32 +7,35 @@ It doesn't matter very much that the system implements an online shop system. It
 
 ## 2. Introduction
 
-This code is a lot about templates. You will find templates several times at the code. Tag "template" is used and its content has to do with the document layout, database elements associated to the contents and with the dom element behavior. That's a great thing so yo can manage the programming work flow by modules. Another great thing of the soft is that you don't need to touch the back-end (php) to create or modify the application. Everything you need is made at the front-end (javascript/browser). Once the web is loaded for the browser there is no reason to connect to the server (back-end) again except to make database requests. And those are made hidden through Ajax so user didn't even notice about it. The result is a web that behaves like a desktop app. Data transfers between front and back end are JSON wrapped.
+This code is a lot about templates. You will find templates several times at the code. Tag "template" is used and its content has to do with the document layout, database elements associated to the contents and with the dom element behavior. That's a great thing so yo can manage the programming work flow by modules. Another great thing of the soft is that you don't need to touch the back-end (php) to create or modify the application. Everything you need is made at the front-end (javascript/browser). Once the web is loaded for the browser there is no reason to connect to the server (back-end) again except to make database requests. And those are made hidden through Ajax so user didn't even notice about it. The result is a web that behaves like a desktop aplication. Data transfers between front and back end are JSON wrapped.
 
 Lets see an example:
 
 ["domelement" template at includes/documentparts/menus.php](https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/menus.php)
 
-Looking just at the **template "domelementtp"**, this is the template that is been used to show each "paragraph" at the central content of the page. The main subject here is about the "span" tag. The span is filled in with the proper content `thisNode...` or with a default value that comes when element is void `websections...`.
-The code bellow has to do with the administration area and makes the span content editable for web administrator. Lets forget that last thing by now.
+Lets look just at the **template id="domelementtp"**, this is the template that is been used to show each "paragraph" at the central content of the page. The main subject here is about the void "div" element. The div inner content is filled in with the proper content: `thisNode.properties.innerHTML` or with a default value that comes when the content is void: `labelsRoot.getNextChild...`.
 
-Looking at the template we note that there are code inside the span attribute "data-js" and in a script tag. These are the two ways of inserting javascript code in a templete. Each way has its adventages an inconvenients. We will discuss about that later on.
+The code bellow `<div class="btinside"...` has to do with the administration area and makes the div content editable for web administrator. Lets forget that thing by now.
 
-At the scripts you will notice two vars that are: **thisElement** and **thisNode**. thisElement refers to the actual element, that is, the "span" for the first script and the "div" for the second, and thisNode refers to the "javascript object" that contains the database information (text content) to filling the dom element with.
+Looking at the template we note that there are code bellow the div attribute in a script element. This is the common way to insert javascript code in a templete.
 
-thisElement and thiNode are utilized serveral times. You will be familiar with this two variables. While thisElement is just a dom element, that is, an element of the web page, thisNode is a "javascript object", a "common" object that holds the content (information that comes from the database). thisNode is therefore something that must have being managed in advance to fill it with the database content (before taking the template).
+At the script you will notice two vars that are: **thisElement** and **thisNode**. "thisElement" refers to the actual element, that is, the "div", and thisNode refers to the "javascript object" that contains the database information (text content) to filling the dom element with.
 
-Lets finish this introduction now. You will know more about these "javascript objects" in the next chapter.
+"thisElement" and "thiNode" are utilized serveral times. You will be familiar with this two variables. While "thisElement" is just a dom element, that is, an element of the web page, "thisNode" is a "javascript object": a object that keeps the content (information that comes from the database). "thisNode" is therefore something that must have being managed in advance to fill it with the database content (before taking the template).
+
+Lets finish this introduction now. You will know more about these "javascript object" in the next chapter.
 
 ## 3. The data node structure and the template system
 
-Javascript objects are used here as nodes that contains information. The node structure is like a tree: there is a root and then branches. It is similar to the dom structure but meanwhile the dom has to do just with the document view, our node structure will deal with data. That increases the level of complexity of the tree. Now, parents can't have just any node as a child but for example: a node parent "user", will not have childs like "items". "Orders" will have childs like "items" and "users" could have childs like "orders".
+Javascript objects are used here as nodes that contains information. The node structure is like a tree: there is a root and then branches. It is similar to the dom structure but meanwhile the dom has to do just with the document view, our node structure will deal with data. That may increase the level of complexity of the tree. Now, parents can't have just any node as a child but for example: a node parent "user", will not have childs like "items". "Orders" will have childs like "items" and "users" could have childs like "orders".
 
 To determine which parents comes with which children there is a relationships definition. Each relationship brings a table parent with its table children. And no one else.
 
-At the node structure the "relationship" becomes a node object as well but it will not contain the data. It will be the link. For example, the database table users will have relationships with database table addresses and database table users_types. When we load one user we will load its relationships also, and the children from that relationships will be the addresses of that user and its user_type.
+At the node structure the "relationship" becomes a node object as well but it will not contain the data. It will be the link. For example, the database table users will have relationships with database table addresses and database table users_types. When we load one user we can load its relationships also, and the children from that relationships will be the addresses of that user and its user_type.
 
-Lets see a code that gets the root node of the table "documents" and loads its child "documents" to show them (documents name) at the menus navigation bar. 
+Lets see a code that gets a "root" node from table "domelements" and loads its child "domelements" to show them as the menus navigation bar.
+
+We have organized several web content at the table "domelements". This elements are organized in a tree. So we can navigate in a way similar to their position in the page.
 
 The menus in the middle navigation bar are the name of what we have called "documents". When click a menu (document name) the text is displayed, so that is why we have called documents and no menus.
 
