@@ -5,5 +5,5 @@
 * [Developers Manual (Advanced)](./Developers-Manual-(Advanced))
 * [Online Demo](./Online-Demo)
 * [YouTube Demo](./Web-Administration-Demo-Video)
-* [Get it live](http://youronlineshop.sourceforge.net/shop/)
+* [Free Online Web](./Free-Online-Web)
 * [Help Forums](https://sourceforge.net/p/youronlineshop/discussion/)
