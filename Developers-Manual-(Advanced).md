@@ -35,9 +35,18 @@ At the node structure the "relationship" becomes a node object as well but it wi
 
 Lets see a code that gets a "root" node from table "domelements" and loads its child "domelements" to show them as the menus navigation bar.
 
-We have organized several web content at the table "domelements". This elements are organized in a tree. So we can navigate in a way similar to their position in the page.
+[includes/documentparts/menus.php](https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/menus.php)
 
-The menus in the middle navigation bar are the name of what we have called "documents". When click a menu (document name) the text is displayed, so that is why we have called documents and no menus.
+We have organized several web content at the table "domelements". This elements are organized in a tree. So we can navigate through them to gets its content. Contents that are not in there, are: products categories and products.
+
+There is one division for general text titles and labels and the specific text that appear at the navigarion pages from the nav menu.
+
+in a similar way to their position at the web page.
+
+For the menus the path is:
+root -> texts -> Nav
+
+
 
 In this case we have chosen to have a root for the documents (menus) to improve the management of them (elements that have parents can be ordered and be managed much better than without). So first of all we load the root document (menu). Once the root document is loaded we load its children and then display their names at the navigation bar.
 
