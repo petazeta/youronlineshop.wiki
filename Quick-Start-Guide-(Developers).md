@@ -21,7 +21,7 @@ Index.php is the beginning file. Files at documentparts and templates folder are
 
 Templates are been used to fill page elements. Templates can stand alone in different files or can come inside other files. However this templates must be handled before producing any output. Templates can be located inside other templates as well.
 
-Scripts at templates are executed at loading time, that would mean that they are executed secuently and that the elements they car refer must be above them because bellow elements are still not loaded at the document. 
+Scripts at templates are executed at loading time, that would mean that they are executed secuently and that the elements they can refer must be above them because bellow elements are still not loaded at the document. 
 
 You would find `thisNode` and `thisElement` vars several times at the templates scripts. "thisNode" is a javascript object that usually contains the information to fill in with (or it is a parent of it) and it is related to a database record (row). And "thisElement" is (refers) a Dom element. When a script comes inside the "data-js" element attribute: "thisElement" refers to that one, and when it comes in a "script" element: then "thisElements" refers to the element above.
 

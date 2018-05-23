@@ -12,7 +12,9 @@ Lets see an example:
 
 ["domelement" template at includes/documentparts/menus.php](https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/menus.php)
 
-Lets look just at the **template id="domelementtp"**, this is the template that is been used to show each "paragraph" at the central content of the page. The main subject here is about the empty "div" element. The "div" inner content is filled in with the proper content: `thisNode.properties.innerHTML` or with a default value that comes when the content is void: `labelsRoot.getNextChild...`.
+Lets look just at the **template id="domelementtp"**, this is the template that is been used to show each "paragraph" when some menu is actived. That is at the central content of the page.
+
+The main subject here is about the empty "div" element. The "div" inner content is filled in with the proper content: `thisNode.properties.innerHTML` or with a default value that comes when the content is void: `labelsRoot.getNextChild...`.
 
 The code bellow `<div class="btinside"...` has to do with the administration area and makes the div content editable for web administrator.
 
