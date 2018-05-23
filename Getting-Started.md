@@ -6,6 +6,8 @@ User "ordersadmin" is order administrator and can watch and edit all the orders.
 
 User "webadmin" is web administrator user and can edit the web page content and the catalog (categories and items).
 
+Once editing some content press Intro or click outside from the editable area to save changes.
+
 
 Next: [Frequently Asked Questions](./Frequently-Asked-Questions)
 

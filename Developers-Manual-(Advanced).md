@@ -1,81 +1,81 @@
 **This work is still in progress...**
 
-## 1. Prolog
+## 1. Introduction
 
-The YOS software importance is about its architecture. That has to do with its core or engine.
-It doesn't matter very much that the system implements an online shop system. It could implement a press release system or an e-learning app for example. You shouldn't take it only as an application for a shop system but as an application to do several types of web systems.
+The YOS software comes with [FRESHHH](https://sourceforge.net/p/hierarnodesys/) engine. This system is a framework for developing web applications. It enforces Ajax, ORM, nested elements, templates and content loading through JSON transfers.
 
-## 2. Introduction
+## 2. The templates hit
 
-This code is a lot about templates. You will find templates several times at the code. Tag "template" is used and its content has to do with the document layout, database elements associated to the contents and with the dom element behavior. That's a great thing so yo can manage the programming work flow by modules. Another great thing of the soft is that you don't need to touch the back-end (php) to create or modify the application. Everything you need is made at the front-end (javascript/browser). Once the web is loaded for the browser there is no reason to connect to the server (back-end) again except to make database requests. And those are made hidden through Ajax so user didn't even notice about it. The result is a web that behaves like a desktop aplication. Data transfers between front and back end are JSON wrapped.
+This code is a lot about templates. You will find templates several times at the code. Tag "template" is used and its content has to do with the document layout, database elements related to the contents and with the Dom element behavior. That's a great thing so yo can manage the programming work flow by modules. Another great thing of the soft is that you don't need to touch the back-end (php) to create or modify the application. Everything you need is made at the front-end (javascript/browser). Once the web is loaded by the browser there is no reason to connect to the server (back-end) again except to make database requests. And those are made hidden through Ajax so user didn't even notice about it. The result is a web that behaves like a desktop aplication. Data transfers between front and back end are in JSON format.
 
 Lets see an example:
 
 ["domelement" template at includes/documentparts/menus.php](https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/menus.php)
 
-Lets look just at the **template id="domelementtp"**, this is the template that is been used to show each "paragraph" at the central content of the page. The main subject here is about the void "div" element. The div inner content is filled in with the proper content: `thisNode.properties.innerHTML` or with a default value that comes when the content is void: `labelsRoot.getNextChild...`.
+Lets look just at the **template id="domelementtp"**, this is the template that is been used to show each "paragraph" at the central content of the page. The main subject here is about the empty "div" element. The "div" inner content is filled in with the proper content: `thisNode.properties.innerHTML` or with a default value that comes when the content is void: `labelsRoot.getNextChild...`.
 
-The code bellow `<div class="btinside"...` has to do with the administration area and makes the div content editable for web administrator. Lets forget that thing by now.
+The code bellow `<div class="btinside"...` has to do with the administration area and makes the div content editable for web administrator.
 
-Looking at the template we note that there are code bellow the div attribute in a script element. This is the common way to insert javascript code in a templete.
+Looking at the template we notice that there are code bellow the div attribute in a script element. This is the common way to insert javascript code in a templete.
 
-At the script you will notice two vars that are: **thisElement** and **thisNode**. "thisElement" refers to the actual element, that is, the "div", and thisNode refers to the "javascript object" that contains the database information (text content) to filling the dom element with.
+At the script you will notice two vars that are: **thisElement** and **thisNode**. "thisElement" refers to the actual element, that is, the "div", and t"hisNode" refers to the "javascript object" that contains the database information (text content) to fill the dom element with.
 
-"thisElement" and "thiNode" are utilized serveral times. You will be familiar with this two variables. While "thisElement" is just a dom element, that is, an element of the web page, "thisNode" is a "javascript object": a object that keeps the content (information that comes from the database). "thisNode" is therefore something that must have being managed in advance to fill it with the database content (before taking the template).
-
-Lets finish this introduction now. You will know more about these "javascript object" in the next chapter.
+"thisElement" and "thiNode" are present serveral times. You will be familiar with this two variables. While "thisElement" is just a dom element, that is, an element of the web page, "thisNode" is a "javascript object": a object that keeps the content (information that comes from the database). "thisNode" is therefore something that must have being managed in advance to fill it with the database content.
 
 ## 3. The data node structure and the template system
 
-Javascript objects are used here as nodes that contains information. The node structure is like a tree: there is a root and then branches. It is similar to the dom structure but meanwhile the dom has to do just with the document view, our node structure will deal with data. That may increase the level of complexity of the tree. Now, parents can't have just any node as a child but for example: a node parent "user", will not have childs like "items". "Orders" will have childs like "items" and "users" could have childs like "orders".
+Javascript objects are used here as nodes that contains information. The node structure is like a tree: there is a root and then branches. It is similar to the Dom structure but meanwhile the Dom has to do just with the document view, our node structure will deal with data. That may increase the level of complexity of the tree. Now, parents can't have just any node as a child but for example: a node parent "user", will not have childs like "items". "Orders" will have childs like "items" and "users" could have childs like "orders".
 
-To determine which parents comes with which children there is a relationships definition. Each relationship brings a table parent with its table children. And no one else.
+To find out which parents comes with which children there is a relationships definition. Each relationship brings a table parent with its table children.
 
 At the node structure the "relationship" becomes a node object as well but it will not contain the data. It will be the link. For example, the database table users will have relationships with database table addresses and database table users_types. When we load one user we can load its relationships also, and the children from that relationships will be the addresses of that user and its user_type.
 
-Lets see a code that gets a "root" node from table "domelements" and loads its child "domelements" to show them as the menus navigation bar.
+Lets see a code that shows the menus navigation bar and show the menus pages:
 
 [includes/documentparts/menus.php](https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/menus.php)
 
-We have organized several web content at the table "domelements". This elements are organized in a tree. So we can navigate through them to gets its content. Contents that are not in there, are: products categories and products.
+The menus are in the database table "domelements".
 
-There is one division for general text titles and labels and the specific text that appear at the navigarion pages from the nav menu.
+Several web content is in that table. And it is organized in a tree way. So we can navigate through the tree to get the purposed content. Lets try to do it by [DbManager Demo](http://youronlineshop.sourceforge.net/dbmanager/demo/). Check elements at the table "domelements". The menus the path is:
 
-in a similar way to their position at the web page.
+domelements -> root -> texts -> nav
 
-For the menus the path is:
-root -> texts -> Nav
-
-
-
-In this case we have chosen to have a root for the documents (menus) to improve the management of them (elements that have parents can be ordered and be managed much better than without). So first of all we load the root document (menu). Once the root document is loaded we load its children and then display their names at the navigation bar.
-
-[includes/documentparts/menus.php](https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/menus.php)
-
-This is the whole thing that displays the menus nav, displays de their content when clicking at some menu, adds the administration buttons when web administrator logs and perform some actions to assure that the selected menu (document) is exactly what is showed at the central part of the web.
-
-The file is a bit large, don't pay atention to all of the code, just to the parts that we will be indicating afterwards.
+Lets come to the code again. The file content purpose is displaying the menus nav, displaying their content when clicking at some menu and adds the administration buttons when web administrator logs in.
 
 Templates are at the front (top) of the file cause we want to enssure they are loaded before the script runs. In this case as the script doesn't run immediately the position doesn't really matter. Lets look at the code.
 
-The first thing is the "nav" tag. This will be the container of the menus (documents names). And we will fill it up with menus templates, one for each menu present.
+The first thing is the "nav" element. This will be the container of the menus.
 
-Then, there are the templates and after it is the "script". Lets look at the script. It is the one that performs actions with the javascript objects. It will generate the objects (also we call them nodes cause they are objects with links) and fill them with the correspondent database information.
+Then, there are the templates "mentp" and "domelementtp". after that it is the "script". Lets look at it. It isn't inside any template, for so it is executed on page loading. The first line is `webuser.addEventListener...` and the arguments are `loadses` and a function. We are saying that the function should be executed when the user session is loaded. That allows the program to get allways the correct webuser information.
 
-This script isn't inside any template. That means it is executed on page loading. The first line is `webuser.addEventListener...` and the arguments are `loadses` and a function. We are saying that the function should be executed when the user session is loaded. That allows the program get allways the correct webuser information.
+The first thing to do is getting the menus root element. "domelements" root and "texts" has been previously loaded at index.php. So we must go through "texts" branch and load the "nav" element. Then we will load the menus.
 
-The first thing we have to do is load the menus root element. For doing so we have to make some tricks (that's whay this peace of code is a bit more messy that others). Menus root element is needed for giving the menus a sort order (to appear in some secuence, list). As the sort order is related to a common parent we need a root document (menu), but actually the root has no data and doesn't appear at the web page. To load the root we have to figure out the root parents, so that's the way we load node elements: through its parents. The immediately up relative of the node is the relationship node, as we discused before. The relationship node hold information about the relationship. It contains the **parent table name** and the **child table name** of the relationship and points to the parent element.
+That is peformed by the next lines:
+```
+  var menusroot=domelementsroot.getNextChild({name: "texts"});
+  var myrel=menusroot.cloneRelationship();
+  myrel.loadfromhttp({action:"load my children"}, function(){
+    menusroot=this.getChild({name: "nav"});
+    var myrel=menusroot.cloneRelationship();
+    myrel.loadfromhttp({action:"load my children"}, function(){
+```
+
+The scheme of the menus is:
 
 <pre>
-                 menus      menus
-(name:"root")  (parentTable childTable)
-node parent ---> node realtional ---> node child1 (name:"About")
-                                 ---> node child2 (name:"How To")
+               domelements  domelements
+(name:"nav")  (parentTable childTable)
+node parent ---> node realtional ---> node child1 (name: "Menu 1")
+                                 ---> node child2 (name: "Menu 2")
 </pre>
 
-*Notice that in this case the relationship is with in the same table: menus to menus (menus inside menus)*
+So we got the menus now. Menus are children of "nav" object. 
 
-The node relational is named **NodeFemale** and the parent and child nodes are named **NodeMale**. That is because the relational node hold children while the normal one holds relationships and from a relationship with a femaleNode that comes the children.
+Lets skip next lines till `this.refreshChildrenView...`. "refreshChildrenView" method is taking a container (first arg) and then the template and gets a template for each child (menu) load the template with the child object data and then append the templates to the documents inside the container.
+
+Then we got the menus thing done. Lets take a look at the relational node structure. You should have figured out how it is already. But Lets make it clear.
+
+Nodes objects are linked between them throughout a relational node named **NodeFemale**. Parent and child nodes form them are named **NodeMale**. The relational nodes hold children while the normal ones hold relationships. From a relationship between a "maleNode" and a "femaleNode" comes the children.
 
 Lets see the scheme:
 
@@ -99,22 +99,11 @@ Lets see the scheme:
 
 Object nodes of type male will have relationships and female nodes will have children. And at the oposit way: male nodes will get to parentNodes and female ones will get to partnerNodes. This is the terminology used for the node structure.
 
->**Tip:** You can watch the relationships between elements through out [BbManager Demo](http://youronlineshop.sourceforge.net/dbmanager/demo). It is a good exercise for better understunding the nodes structure.
+**To start loading an element (node) we get the father and mother and then we can load it through out that relationship**.
 
-**To load an element (node) we get the father and mother and then we can load it through out that relationship**. But is there no father for the root node, cause it is the root, but we can make it just with the mother: The mother holds the **childtable name** and we need that information for the database request. Once we have the parents nodes (or the mother in this situation) we sent this data (json wraped) to the php requester file and Bingo!, that is the root. But for the php requester to know exactly what to do we have to tell it the action that in this case is "load root". This action just need the table name becouse *it will return the node of that table that has no parent link*: the root node.
+An important point is `loadfromhttp` method. It is called to get some node data. In our script it is taken the node children.
 
-So that is what is done the following lines: making up a mother node and fill it with the information of the table name (TABLE DOCUMENTS).
-
-Then we get the generic form and fill it with the parent information, that is throwgh **setView** method. More about this method later. Then we send the form (`loadfromhttp`) and wait for the response. When the response arrives the node is filled (`documentrootmother`) and the function is executed. The filling will be: the child that is the root node. So now `documentrootmother` will have one child that is the **root**.
-
-Then it is the function:
-With this data we make another request, we ask for the children of the root node. For that, instead of loading the root relationships as the relationship is the same, we just copy the relationship again. And then make the request, but this time the action will be **load my children**.
-
-So the children are loaded (menus) by the `loadfromhttp` method and the function following will have to append them to the document page, inside the container: the "nav" element. That comes to the rescue **refreshChildrenView** method. This method is executed nearly at the end: `this.refreshChildrenView(docum...`. Before that there are some listeners added to ensure the refreshed is right (mostly after some web administrator menus edition activities).
-
-Following `refreshChild...` there is a function. That is an optional funcion that can be passed to execute it just after the refreshing. In this case we want that (on page loading) the first menu will be showed at the central part of the page. We want to have an init page information: the first menu. So the action is clicking on it once the menus are refreshed.
-
-I understand it is not so easy for first time to understand everything is showed in this chapter. But don't be discouraged you just get the overall thing. You will understand it better in next chapters. And pay atention: this code understanding is most of you need to write code and make modifications.
+Another ne is `refreshChildenView` that we have mention above. At our script there is a third argument that is a function. That is an optional argument and we can pass it to execute it just after the refreshing. In this case we are clicking first menu to show its contents. That is because when we load the page we want to have an init page information: the first menu.
 
 ## 4. The template system
 
@@ -122,9 +111,9 @@ Lets look at the templates code at:
 
 [includes/documentparts/menus.php](https://github.com/petazeta/youronlineshop/blob/master/includes/documentparts/menus.php)
 
-First, there is the menu template. At the template the first we get is a span element. That is the wrapping thing of the menu. It has the class "adminlauncher adminsinglelauncher". Those classes purpose is to enable administration buttons to show at mouseover at the menu.
+First, there is the menu template "menutp". At the template the first we get is a "span" element. That is the wrapping thing of the menu. It has the class "adminlauncher adminsinglelauncher". Those classes purpose is to enable administration buttons to show at mouseover at the menu.
 
-After that it is the "a" tag that will be the actual menu element. It will contain the menu name in the textContent. To do so is the script below. As we have noticed before there are two ways of introducing scripts at the templates. One is by the data-js attribute and the other through a "script" element. The script element should come immediately after the actual element we refer to. *So don't locate the script incorrectly inside of the dom element (in this case the "a" tag), that will produce errors*. We have chosed to put it outside so the filling up of the element don't overwrite the script element. That wouldn't have any efect to the script anyway but could disallow it to be executed later on.
+After that it is the "a" element that will be the actual menu element. It will contain the menu name in the textContent. To do so is the script below. As we have noticed before there are two ways of introducing scripts at the templates. One is by the data-js attribute and the other through a "script" element. The script element should come immediately after the actual element we refer to. *So don't locate the script incorrectly inside of the dom element (in this case the "a" tag), that will produce errors*. We have chosed to put it outside so the filling up of the element don't overwrite the script element. That wouldn't have any efect to the script anyway but could disallow it to be executed later on.
 
 The script first line is for filling in the menu with the proper content, that is, the menu name. As we have told if the name is void we will show some text instead of it to notice the element is void.
 Second line we pass over, then there is the onclick event. When click at the menu a document will be shown. That is done by the code at the bottom: `elements.refreshChildrenView...` Method **refreshChildrenView** is crucial. It will be instanced several times to append a list of elements, in this case, the paragraphs of the documents.
