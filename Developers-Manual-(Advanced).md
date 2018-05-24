@@ -38,7 +38,7 @@ Lets see a code that shows the menus navigation bar and show the menus pages:
 
 The menus are in the database table "domelements".
 
-Several web content is in that table. And it is organized in a tree way. So we can navigate through the tree to get the purposed content. Lets try to do it by [DbManager Demo](http://youronlineshop.sourceforge.net/dbmanager/demo/). Check elements at the table "domelements". The menus the path is:
+Several web content is in that table. And it is organized in a tree way. So we can navigate through the tree to get the purposed content. Lets try to do it by [DbManager Demo](https://freshhh-dbmanager.sourceforge.io/sample/). Check elements at the table "domelements". The menus the path is:
 
 domelements -> root -> texts -> nav
 
