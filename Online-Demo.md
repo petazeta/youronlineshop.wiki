@@ -1,4 +1,1 @@
-* [Shop sample](http://youronlineshop.sourceforge.net/sample/)
-* [Shop Admin](http://youronlineshop.sourceforge.net/test/)
-
-user/password webadmin/webadmin ordersadmin/ordersadmin
+Click: [Demos](https://github.com/petazeta/youronlineshop/blob/master/README.md#live-demo)
