@@ -1,5 +1,3 @@
-**This work is still in progress...**
-
 ## 1. Introduction
 
 The YOS software comes with [FRESHHH](https://sourceforge.net/p/hierarnodesys/) engine. This system is a framework for developing web applications. It enforces Ajax, ORM, nested elements, templates and content loading through JSON transfers.
@@ -65,23 +63,29 @@ That is peformed by the next lines:
 The scheme of the menus is:
 
 <pre>
-               domelements  domelements
-(name:"nav")  (parentTable childTable)
-node parent ---> node realtional ---> node child1 (name: "Menu 1")
-                                 ---> node child2 (name: "Menu 2")
+         domelements  domelements
+("nav")  (parentTable childTable)
+node parent ---> node realtional ---> node child1 ("Menu 1")
+                                 ---> node child2 ("Menu 2")
 </pre>
 
 So we got the menus now. Menus are children of "nav" object. 
 
-Lets skip next lines till `this.refreshChildrenView...`. "refreshChildrenView" method is taking a container (first arg) and then the template and gets a template for each child (menu) load the template with the child object data and then append the templates to the documents inside the container.
+Lets skip next lines till `this.refreshChildrenView...`. `refreshChildrenView` method is taking a container (first arg) and a template and performes the following actions:
 
-Then we got the menus thing done. Lets take a look at the relational node structure. You should have figured out how it is already. But Lets make it clear.
+- It loads the template if it is a file.
+- For each children it clone the template and fills it with the children information as it is commanded at the templates inner "scripts".
+- It appends the childs templates into the container. Replacing whatever would be inside.
+
+Lets take a look now at the relational node structure. You should have figured out alredy how it is.
 
 Nodes objects are linked between them throughout a relational node named **NodeFemale**. Parent and child nodes form them are named **NodeMale**. The relational nodes hold children while the normal ones hold relationships. From a relationship between a "maleNode" and a "femaleNode" comes the children.
 
 Lets see the scheme:
 
 <pre>
+					NodeFemale                      (parentNode)
+					    |                                ^
 					 NodeMale                       (partnerNode)
 					    |
         (relationships) 	  ------------------------                   ^
@@ -99,15 +103,21 @@ Lets see the scheme:
 
 </pre>
 
-Object nodes of type male will have relationships and female nodes will have children. And at the oposit way: male nodes will get to parentNodes and female ones will get to partnerNodes. This is the terminology used for the node structure.
+Object nodes of type male will have relationships and female nodes will have children. And the in the oposit way: male nodes will get to parentNodes and female ones will get to partnerNodes. This is the terminology used for the node structure.
 
-**To start loading an element (node) we get the father and mother and then we can load it through out that relationship**.
+**To start loading an element (node) we get the father and mother and then we can load it as a children of the mother**.
 
-An important point is `loadfromhttp` method. It is called to get some node data. In our script it is taken the node children.
+Usually the opeartion of loading a node is it taking by the `loadfromhttp` method. `loadfromhttp` arguments are:
+- Action: It defines with action is taking for example "load my children" or "load my relationships".
+- Optional function. This function will be executed when the previous action has been performed. As it takes time cause it is an XMLHttpRequest.
 
-Another ne is `refreshChildenView` that we have mention above. At our script there is a third argument that is a function. That is an optional argument and we can pass it to execute it just after the refreshing. In this case we are clicking first menu to show its contents. That is because when we load the page we want to have an init page information: the first menu.
+`loadfromhttp` loads at the node object the result of the operation. For example it loads the children or the relationships.
 
-## 4. The template system
+`refreshChildenView` is also taking an optional argument that is a function. It will execute also the optional function at the end.
+
+At our script `refreshChildenView` optional function is passed. The function performes the action: click first menu. That is to show the first menu contents.
+
+## 4. More about the template system
 
 Lets look at the templates code at:
 
@@ -115,28 +125,22 @@ Lets look at the templates code at:
 
 First, there is the menu template "menutp". At the template the first we get is a "span" element. That is the wrapping thing of the menu. It has the class "adminlauncher adminsinglelauncher". Those classes purpose is to enable administration buttons to show at mouseover at the menu.
 
-After that it is the "a" element that will be the actual menu element. It will contain the menu name in the textContent. To do so is the script below. As we have noticed before there are two ways of introducing scripts at the templates. One is by the data-js attribute and the other through a "script" element. The script element should come immediately after the actual element we refer to. *So don't locate the script incorrectly inside of the dom element (in this case the "a" tag), that will produce errors*. We have chosed to put it outside so the filling up of the element don't overwrite the script element. That wouldn't have any efect to the script anyway but could disallow it to be executed later on.
+After that it is the "a" (link) element that will be the actual menu element. It will contain the menu name in the "textContent". To do so is the script below. As we have noticed before there are two ways of introducing scripts at the templates. One is by the "data-js" attribute and the other through a "script" element. The script element should come immediately after the actual element we refer to. *So don't locate the script incorrectly inside of the dom element (in this case the "a" tag), that will produce errors*.
 
 The script first line is for filling in the menu with the proper content, that is, the menu name. As we have told if the name is void we will show some text instead of it to notice the element is void.
-Second line we pass over, then there is the onclick event. When click at the menu a document will be shown. That is done by the code at the bottom: `elements.refreshChildrenView...` Method **refreshChildrenView** is crucial. It will be instanced several times to append a list of elements, in this case, the paragraphs of the documents.
+Second line we pass over, then there is the "onclick" event. When click at the menu, a document will be shown. That is done by the code at the bottom: `elements.refreshChildrenView...` Method **refreshChildrenView** is crucial. It will be instanced several times to append a list of elements, in this case, the paragraphs of the documents.
 
 Then there is a div and a script, we let these two for later. The wrapper span is closed and so the template.
 
-The next template is that we have already seen at the Introduction section, it is the paragraph element for the document. Notice there is data-js instead an script, so both solutions are valid.
+The next template is that we have already seen at the Introduction section, it is the paragraph element for the document.
 
-There is a difference between the "data-js" attribute and the "script" element that should be mentioned. The "datajs" attribute is executed in advance (at the "setView" method is executed) meanwhile the script is executed after when the template element is inserted in the dom. That is an adventage sometimes for the data-js so we don't need to insert the element in the dom, and sametimes we don't need to do it, for example when we want fulfill a form with the node data before making a database request. We send the form to the request without inserting it to the dom.
+Aome templates files are in the "includes/templates" folder and some are inside the files at "includes/documentsparts" folder.
 
->**Tip:** We can re-execute some of the scripts inside a template. That is made by calling `setView`. In case of a data-js script the argument will be the dom element and for a "script" the argument should be the script.
-
-There are template files are at the includes/templates folder and others inside the files at includes/documentsparts folder. We have chosed to put them as close as possible to the place they will be renderized.
-
-The page document begins at index.php and loads parts that are located at includes/documentparts folder. Only files that can be directly accesed for http request should be at the root folder. The rest are located in inside folders.
-
-We will get more about the document page at the Index.php section.
+The page document begins at index.php and loads parts that are located at "includes/documentparts" folder. Only files that can be directly accesed for http request should be at the root folder. The rest are located in inside folders.
 
 ## 5. The node object
 
-As you should have noticed, until now we haven't mentioned any php code. That is the greate thing of YOS, that you could do everything at the front end, no need to worry for the back end. The back end is generally utilized to send request of nodes, and that code is almost the same for any app we want to make.
+As you should have noticed, until now we almost didn't mention any php code. That is a great thing of YOS, that you could do nearly everything at the front end, no need to worry for the back end. The back end is generally utilized to send request of nodes, and that code is fixed for normal procedures.
 
 The node object definition is:
 
@@ -146,51 +150,49 @@ The node object definition is:
 
 - properties
 
+These are the fields of the node database record.
+
 - parentNode, partnerNode
+
+The parent node for males and partnerNode for females.
 
 - children, relationships
 
+Children for females and relationships for males.
+
 **Node methods:**
-
-- setView method
-
-The setView method comes from a node: node.setView and its argument is a dom element. node.setView(domelement) will perform the actions at the inside scripts at the domelement. If the dom element is still a template (that is hasn't been rendered at the document, it is not in the document dom) some actions don't have effect till the node will be append at the page document.
-
-This method is mostly used to fulfill the requester form (the one that holds the parents of a node) to request some database actions: load children, remove child x, update child x, add new child (database row), etc...
-
-This is the generic form:
-
-[includes/templates/formgeneric.php](https://github.com/petazeta/youronlineshop/blob/master/includes/templates/formgeneric.php)
-
-As you see the actions are fulfilling the json input with the parents node (json formated).
-
-### refreshView method
-
-Comes from a node and gets the container and the template: node.refreshView(container, template). So it append the template at the dom position inside the container (removing container children first) and perform the actions planned at the template.
 
 ### refreshChildrenView method
 
-Similar to refreshView but it is called by a NodeFemale node. It appends one template for each child element. Each template is fulfilled with the child data or whatever actions are planned at the scripts of the template.
+It is called by a NodeFemale node. It appends one template for each child element. Each template is fulfilled with the child data or whatever actions are planned at the scripts of the template.
 
 ### loadfromhttp method
 
-Sends the form and load the resulting json objet at the actual node: node.loadfromhttp. The arguments are the form (fulfilled with the node information) and optionally a function to execute after the request.
+It loads the resulting of the specified action. Some action examples are: load my children, load my relationships, load myself, delete myself, add myself, update my properties...
+
+### refreshView method
+
+Similar to refreshChildrenView but this time the node object is male and the performed actions are over itself not its children.
+
+### setView method
+
+Similar to refreshView but in this case the argument is an already appended element. It will refresh it.
 
 ### load and loadasc methods
 
-These methos copy the data from a node inside anoter. Meanwhile load inserts the data of the descendent nodes loadasc insert the data for the ascendent ones. There is an example of it at:
-[includes/templates/formgeneric.php](https://github.com/petazeta/youronlineshop/blob/master/includes/templates/formgeneric.php)
-"loadasc" function allows a number argument that will limit the number of ascendent nodes loaded.
+These methos copy the data from one node inside another. Meanwhile load inserts the data of the descendent nodes loadasc insert the data for the ascendent ones. It is like cloning nodes.
 
 ### addEventListener method (removeEventListener)
 
-This is to add some kind of action (function) when a event happends. node.addEventListener(eventname, function). The event should have happened at the specific node that calls the method not any other.
+This is to add some kind of action (function) when an event happends. `node.addEventListener(eventname, function)`. The event should have happened at the specific node that calls the method not any other.
 
-removeEventListener(event, id) will remove some listener.
+`removeEventListener(event, id)` will remove some listener.
 
-### getRelationship and getChild methods
+### getRelationship, getChild and getNextChild methods
 
-The first one is for NodeMale to get one of its relationship by giving the name of the relationship and the second for the NodeFemale to get one if its children by giving also the name (or some other property).
+The first one is for NodeMale to get one of its relationship by giving the name of the relationship. The second is for the NodeFemale to get one if its children by giving also some property value. The third one is like "getChild" but it is called by a male node and it takes by default its first relationship. That way we skip the getRelationship step.
+
+<<<<<<<<<<<<<<<<<<<<< Still Under construction
 
 ## 6. The index.php.
 
