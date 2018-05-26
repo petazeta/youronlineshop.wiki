@@ -322,4 +322,8 @@ This is the cart object definition:
 
 We have cover most of the web page parts or blocks that comes at first load. The rest is about the login, the administration facilities, the order administration and the checkout process.
 
+![relational db](http://youronlineshop.sourceforge.net/temp/relationships.png)
+
+### Database
+
 Previous: [Quick Start Guide (Developers)](./Quick-Start-Guide-(Developers))
