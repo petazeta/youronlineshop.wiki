@@ -192,21 +192,21 @@ This is to add some kind of action (function) when an event happends. `node.addE
 
 The first one is for NodeMale to get one of its relationship by giving the name of the relationship. The second is for the NodeFemale to get one if its children by giving also some property value. The third one is like "getChild" but it is called by a male node and it takes by default its first relationship. That way we skip the getRelationship step.
 
-<<<<<<<<<<<<<<<<<<<<< Still Under construction
-
 ## 6. The index.php.
 
 [index.php](https://github.com/petazeta/youronlineshop/blob/master/index.php)
 
-The index.php file is the one where everything begins. So we must look at it carefully. Looking at the body we first vew the inclusion of the templates. We include them at first so there will be accesible for the program. Then two templates are append at the body. These are tow forms that are generic and will be used as a recurse at the database requests.
+The index.php file is the one where everything began. So we must look at it carefully. There is an inclusion of a file at the `<head>`. We re including templates file. This file contains some templates so they will be available without the needing of loading them.
 
-[includes/templates/formgeneric.php](https://github.com/petazeta/youronlineshop/blob/master/includes/templates/formgeneric.php)
+At the body there is a script. The script first action is to create global variable `webuser` and `myalert`. Then it shows a message to notice there is some loading actions in progress.
 
-The code action at the form is to set the input value to the node and its parents. So with this information we will be able send a request to load the node children or to modify the node at the database.
+The loading actions are the following procedures. We load some domelements text that is in the database. This way that text will be available for templates. These texts are organized in a tree that has a root and then it brings to two branches. One is "labels" and the other is "texts". The branch "labels" is the one we are insterested to. It contains a lot of labels of web page elements. So we go to loading everything after this branch. But after we must get the root. For getting a root we need a relationship that is between the same table and then we command "load root". It will load the free element (not linked up) of the table. Now that we got the root we go for the branch by command "load my relationships" following by "load my children" and then we will get the element "labels" That is the node of we were searching for. Now that we are at the correct branch position we go for loading the following elements tree. That is by the command "load my tree".
 
-Next action is laoding the data tree of websections and its asociated domelements. With that information we will be able to fill some elements of the document. Next we show an advert messenge to notice we are loading crucial information so nothing will work till this action is done. Then we add a listener to the loading procedure at websectionsroot to hide this advert.
+After loading this we save it at the global variable labelsRoot and then we go to load the user session. The line `this.dispatchEvent("loadses")` is for activating a flag because some procedures in followings scripts will start after this flag activation. Once the session is loaded we remove the "loading" screen message.
 
-The myalert var is created so we will be able to reuse it to prompt new messanges or we will create new Alert objects. The alert object definition is at the [includes/javascript/alert.js](https://github.com/petazeta/youronlineshop/blob/master/includes/javascript/alert.js) script.
+The myalert var can prompt new messanges or we can create new Alert objects for doing so. The alert object definition is at the [includes/javascript/alert.js](https://github.com/petazeta/youronlineshop/blob/master/includes/javascript/alert.js) script.
+
+<<<<<<<<<<<<<<<<<<<<< Still Under construction
 
 Then the webuser var is created. This var will stand for all the sesion. And we will use it to check information about the user, mostly if the user is web administrator or order administrator.
 
