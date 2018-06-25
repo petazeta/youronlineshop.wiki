@@ -1,1 +1,1 @@
-Click: [Demos](https://github.com/petazeta/youronlineshop/blob/master/README.md#live-demo)
+Software demos are listed at [README.txt -> Live Demo](https://github.com/petazeta/youronlineshop/blob/master/README.md#live-demo) section.
