@@ -1,3 +1,6 @@
+*Note*
+*This information is valid for version 1.0.7 and not for version 1.0.8 that is under development but is it almost finished*
+
 **These are some advices so you can start acting with the code quickly**.
 
 The site view is structured in the following parts:
