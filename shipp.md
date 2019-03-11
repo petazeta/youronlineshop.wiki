@@ -97,10 +97,53 @@ This is the code that bring the user to the login area when finishing the order.
 
 We can see that we are not sending webuser information to the template but we use a new Node for the operation.
 
-Also we have to change the button label from "finish order" to "Continue »". This operation is made by the line:
+Also we have to change the button label from "finish order" to "Continue »". The label printing operation is made by the line:
 
 ```
 var buttonLabel=thisNode.getNextChild({"name":"chkt2next"}).getRelationship({name:"domelementsdata"}).getChild();
 ```
 
-It will continue....
+In our case the best solution is to change the database content of chkt1next element. Text content is usually saved at the database in the tables "domelements" and "domelementsdata". To get to this record at the database the best way is using dbmanager utilility. We open dbmanager and then click at domelements button. We will get to the contents and then navigate throuh them untill we get to chkt2next.
+
+```
+root -> labels -> middle -> chekout -> chkt2next
+```
+
+Now we go for "Relationship: domelementsdata" and then we change the text content.
+
+### checkout3.php
+
+This will be the new template for the shipping type facility. We can start by checking checkout1 and checkout2 templates to get useful information. These templates sctructure is as follow: There is a wraping template element and then inside it there is a template element (with more elements inside), a div element and a script element. The script element code is just to fill the template element with the information and prompting it inside of the div element. This is inuse structure in YOS development process. We will follow this structure for checkout3.php. The file checkout3.php is the same (or very similar) to the other checkout templates. What makes it different is the central information, that is, the selection element for the shipping type.
+
+We create de database records with the text information for the head notice and the process button through dbmanager:
+
+```
+root -> labels -> middle -> chekout -> chkt3add
+root -> labels -> middle -> chekout -> chkt3next
+```
+
+Now we have to design the shipping type selection elements. We can list the shipping type names and when clicked show shipping type characteristics. Once designed the single element we just have to follow the usual YOS development method for linsting elements. We can check how it is done, for example, at the file `templates/useraddress.php`. To design the list elemenet (shipping type) for an admin editable element we can get some references from, for example, `templates/category.php` (single element) `and documentparts/catgbox.php` (prompting the list).
+
+One thing we have to be aware it is that for listing elements, that can be editable, is better to have a father node. That means that we better build a relationship in between table shippingtypes itshelf and create a root node so every shipping type will be a child from this one. This will allow us to make things the same way as usual (categories in the catalog for example).
+
+### shippinglist.php
+
+The shipping listing procedure will follow the structure: table template, div element and the script. The script will use the table as a template to prompt the shipping types in table cells and the div element is the table container (we need a container to display things in it).
+
+The script first loads the shippingtypes table root and then loads the root children including the data related to the selected language. Then it prompts it in the table as cells after inserting some scripts and some elements needed for the administration process. The way it prompts each shipping type is described at file `templates/shippingtype.php`.
+
+### shippingtype.php
+
+To develop this template we can get, as we have said before, the reference of `templates/category.php`. We can "recycle" almost all the code but the action that is happening when clicking the element. When clicking an specific shipping type then that shipping type will be selected. For us that means that we will have to change the order table database record to link it to the correspondent shipping type. This kind of action used to be implemented by the command "add my link". We can see the database command actions full list at the file `request.php`. Before executing this command we have to add the link to the order, that is, add the shippingtype as a children to the order. We can use the method `addChild` for this purpose.
+
+### checkout4.php
+
+We show a summary of the order to comunicate to the customer that the order is complete.
+
+### order.php
+
+We have to make a modification in order to show the order shipping type.
+
+This modification is happening also when changing the order status at the template includes/templates/butsuccessorder.php so we can check that file for reference.
+
+...This file content is still being checked for further analysis...
