@@ -13,3 +13,4 @@
 * [YouTube Demo](./Web-Administration-Demo-Video)
 * [Free Online Web](./Free-Online-Web)
 * [Help Forums](https://sourceforge.net/p/youronlineshop/discussion/)
+* [A new feature project report (Advanced)](./shipp)
