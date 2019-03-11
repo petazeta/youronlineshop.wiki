@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This is a description of the steps followed to add the shipping feature to the YOS.
+This is a description of the steps followed to develop the YOS project: shipping types facility.
 
 We want to add a step at the purchase process for the shipping type selection. This will allow users to choose between some shipping types options. This new characteristic will require some database changes and of course some new code.
 
