@@ -8,12 +8,13 @@ We want to add a step at the purchase process for the shipping type selection. T
 
 ## Database tables
 
-We will need a database table to record the shippping types and thier characteristics.  Text elements must be recorded in a different table for web site languages replication. This secondary table name will be the same as the primary table name plus "data".
+We will need a database table to record the shippping types and thier characteristics.  Text elements must be recorded in a different table for the web site languages replication. This secondary table is named with "data" at the end.
 
 ```
-shippingtypes: id / image / delay_hours / price
+shippingtypes: id / image / delay_hours / price / _shippingtypes /_shippingtypes_position
 shippingtypesdata: id / name / description / _shippingtypes / _languages
 ```
+Last shippingtypes table fields are for managing shippingtypes elements for webadmin within the web.
 
 Apart from these tables we have to make the asotiation between the order and the shipping type. But instead of making an asotiation between orders table and shippingtypes table we prefer to create a new  table, ordershippingtypes table, to record the order shipping type characteristics. This way if we as administrator change the sippingtypes characteristics, this change will not affect the orders just done because the shipping characteristics are recordered in another table.
 
