@@ -292,4 +292,8 @@ Previous: [Quick Start Guide (Developers)](./Quick-Start-Guide-(Developers))
 In the console of your browser (developers tools) you can type some actions to interact with the program. For example:
 
 - languages.children[0].loadfromhttp({action: "load my tree"});
- // It loads the entire data of the page of the main language. Then you can type languages.children[0] to navigate for the language node data.
+
+// It loads the entire data of the page of the main language. Then you can type languages.children[0] to navigate for the language node data.
+- myalert.showalert("hola"); // It shows an alert.
+
+- myalert.hidealert(); // to hide the alert.
