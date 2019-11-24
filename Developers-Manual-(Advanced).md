@@ -30,7 +30,7 @@ Javascript objects are used here as nodes that contains information. The node st
 
 To find out which parents comes with which children there is a relationships definition. Each relationship brings a table parent with its table children.
 
-You can check the node structure by using the develpers tools of your browser and typening 
+You can check the node structure by using the develpers tools of your browser and typing 
 "domelementsroot" at the console. Then you can navigate through the node system checking the node structure.
 
 At the node structure the "relationship" becomes a node object as well but it will not contain the data. It will be the link. For example, the database table users will have relationships with database table addresses and database table users_types. When we load one user we can load its relationships also, and the children from that relationships will be the addresses of that user and its user_type.
