@@ -4,7 +4,7 @@ The YOS software comes with [FRESHHH](https://sourceforge.net/p/hierarnodesys/) 
 
 ## 2. The templates hit
 
-This code is a lot about templates. You will find templates several times at the code. Tag "template" is used and its content has to do with the document layout, database elements related to the contents and with the Dom element behavior. That's a great thing so yo can manage the programming work flow by modules. Another great thing of the soft is that you don't need to touch the back-end (php) to create or modify the application. Everything you need is made at the front-end (javascript/browser). Once the web is loaded by the browser there is no reason to connect to the server (back-end) again except to make database requests. And those are made hidden through Ajax so user didn't even notice about it. The result is a web that behaves like a desktop aplication. Data transfers between front and back end are in JSON format.
+This code is a lot about templates. You will find templates several times at the code. Dom "template" tag is used and its content has to do with the document layout, database elements related to the contents and with the Dom element behavior. That's a great thing so yo can manage the programming work flow by modules. Another great thing of this software is that you don't need to touch the back-end (php) to create or modify any application. Everything you need is made at the front-end (javascript/browser). Once the web is loaded by the browser there is no reason to connect to the server (back-end) again except to make database requests. And those are made hidden through Ajax Json request so user didn't even notice about it. The result is a web that behaves like a desktop aplication.
 
 Lets see an example:
 
@@ -26,9 +26,12 @@ Summarizing we get templates that acts like formating elements as well as action
 
 ## 3. The data node structure and the template system
 
-Javascript objects are used here as nodes that contains information. The node structure is like a tree: there is a root and then branches. It is similar to the Dom structure but meanwhile the Dom has to do just with the document view, our node structure will deal with data. That may increase the level of complexity of the tree. Now, parents can't have just any node as a child but for example: a node parent "user", will not have childs like "items". "Orders" will have childs like "items" and "users" could have childs like "orders". This is the usual relational database model.
+Javascript objects are used here as nodes that contains information. The node structure is in tree mode: there is a root and then branches. It is similar to the Dom structure but meanwhile the Dom has to do just with the document view, our node structure deals with data. That may increase the level of complexity of the tree. Now, parents can't have just any node as a child but for example: a node parent "user", will not have childs like "items". "Orders" will have childs like "items" and "users" could have childs like "orders". This is the usual relational database model.
 
 To find out which parents comes with which children there is a relationships definition. Each relationship brings a table parent with its table children.
+
+You can check the node structure by using the develpers tools of your browser and typening 
+"domelementsroot" at the console. Then you can navigate through the node system checking the node structure.
 
 At the node structure the "relationship" becomes a node object as well but it will not contain the data. It will be the link. For example, the database table users will have relationships with database table addresses and database table users_types. When we load one user we can load its relationships also, and the children from that relationships will be the addresses of that user and its user_type.
 
