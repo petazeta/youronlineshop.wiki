@@ -2,29 +2,7 @@
 
 The YOS software comes with [FRESHHH](https://sourceforge.net/p/hierarnodesys/) engine. This system is a framework for developing web applications. It enforces Ajax, ORM, nested elements, templates and content loading through JSON transfers.
 
-## 2. The templates hit
-
-This code is a lot about templates. You will find templates several times at the code. Dom "template" tag is used and its content has to do with the document layout, database elements related to the contents and with the Dom element behavior. That's a great thing so yo can manage the programming work flow by modules. Another great thing of this software is that you don't need to touch the back-end (php) to create or modify any application. Everything you need is made at the front-end (javascript/browser). Once the web is loaded by the browser there is no reason to connect to the server (back-end) again except to make database requests. And those are made hidden through Ajax Json request so user didn't even notice about it. The result is a web that behaves like a desktop aplication.
-
-Lets see an example:
-
-["domelement" template at includes/templates/menu.php](https://github.com/petazeta/youronlineshop/blob/master/includes/templates/menu.php)
-
-This is the template that has been used to show each "menu" at the nav bar.
-
-The main subject here is to prompt the menu name. The instruction for it is at this line: `this.getChild().writeProperty(thisElement);`. That means we fill the HTML element "thisElement" with the value of the node "this.getChild()" alone property.
-
-Let's make a further analysis. Before prompting the content we need to access to the database to collect it. For it is the following line: `thisNode.getRelationship("domelementsdata").loadfromhttp({action:"load my children", language: webuser.extra.language.properties.id}, function(){`.
-
-What is "thisNode"? "thisNode" is the node of the menu. There is a node for each menu and we iterate for the menus with the template, so "thisNode" is the actual menu node. But there are also another nodes that contains information inside the menu nodes. That nodes contains the text content for every specified languages. So that line is collecting the menu name at the current language. the "function()" thing due we need to wait for the database so next procedures are executed after the collecting and for then we send the following procedures in a function and not in following lines.
-
-What about the lines bellow the writeProperty thing? That lines are for add the administration area buttons that are displayed to be able to modify the menus when webadmin is logged in.
-
-Next we got the click event linstener. This is for charging the menu content when a menu is clicked and then prompting at the central page content. For it is the following line: `this.refreshChildrenView(pageframe, "includes/templates/paragraph.php");`. Here the refreshChildrenView method prompt each paragraph inside a specific menu in some HTML container and format it with the paragraph.php template instructions.
-
-Summarizing we get templates that acts like formating elements as well as action elements that can as well load more templates. "thisNode" and "thisElement" are key vars that in a template referres to: "thisNode" -> the actual node and "thisElement" -> the element above the script, that for the menu.php example is the anchor or A tag element.
-
-## 3. The data node structure and the template system
+## 2. The data node structure and the template system
 
 Javascript objects are used here as nodes that contains information. The node structure is in tree mode: there is a root and then branches. It is similar to the Dom structure but meanwhile the Dom has to do just with the document view, our node structure deals with data. That may increase the level of complexity of the tree. Now, parents can't have just any node as a child but for example: a node parent "user", will not have childs like "items". "Orders" will have childs like "items" and "users" could have childs like "orders". This is the usual relational database model.
 
@@ -93,7 +71,7 @@ Some templates files are in the "includes/templates" folder and some are inside 
 
 The page document begins at index.php and loads parts that are located at "includes/documentparts" folder. Only files that can be directly accesed for http request should be at the root folder. The rest are located in inside folders.
 
-## 4. The node object
+## 3. The node object
 
 As you should have noticed, until now we almost didn't mention any php code. That is a great thing of YOS, that you could do nearly everything at the front end, no need to worry for the back end. The back end is generally served to send request from nodes, and that code doesn't need any modification for normal procedures.
 
@@ -150,6 +128,28 @@ This is to add some kind of action (function) when an event happends. `node.addE
 ### getRelationship, getChild and getNextChild methods
 
 The first one is for NodeMale to get one of its relationship by giving the name of the relationship. The second is for the NodeFemale to get one if its children by giving also some property value. The third one is like "getChild" but it is called by a male node and it takes by default its first relationship. That way we skip the getRelationship step.
+
+## 4. The templates hit
+
+This code is a lot about templates. You will find templates several times at the code. Dom "template" tag is used and its content has to do with the document layout, database elements related to the contents and with the Dom element behavior. That's a great thing so yo can manage the programming work flow by modules. Another great thing of this software is that you don't need to touch the back-end (php) to create or modify any application. Everything you need is made at the front-end (javascript/browser). Once the web is loaded by the browser there is no reason to connect to the server (back-end) again except to make database requests. And those are made hidden through Ajax Json request so user didn't even notice about it. The result is a web that behaves like a desktop aplication.
+
+Lets see an example:
+
+["domelement" template at includes/templates/menu.php](https://github.com/petazeta/youronlineshop/blob/master/includes/templates/menu.php)
+
+This is the template that has been used to show each "menu" at the nav bar.
+
+The main subject here is to prompt the menu name. The instruction for it is at this line: `this.getChild().writeProperty(thisElement);`. That means we fill the HTML element "thisElement" with the value of the node "this.getChild()" alone property.
+
+Let's make a further analysis. Before prompting the content we need to access to the database to collect it. For it is the following line: `thisNode.getRelationship("domelementsdata").loadfromhttp({action:"load my children", language: webuser.extra.language.properties.id}, function(){`.
+
+What is "thisNode"? "thisNode" is the node of the menu. There is a node for each menu and we iterate for the menus with the template, so "thisNode" is the actual menu node. But there are also another nodes that contains information inside the menu nodes. That nodes contains the text content for every specified languages. So that line is collecting the menu name at the current language. the "function()" thing due we need to wait for the database so next procedures are executed after the collecting and for then we send the following procedures in a function and not in following lines.
+
+What about the lines bellow the writeProperty thing? That lines are for add the administration area buttons that are displayed to be able to modify the menus when webadmin is logged in.
+
+Next we got the click event linstener. This is for charging the menu content when a menu is clicked and then prompting at the central page content. For it is the following line: `this.refreshChildrenView(pageframe, "includes/templates/paragraph.php");`. Here the refreshChildrenView method prompt each paragraph inside a specific menu in some HTML container and format it with the paragraph.php template instructions.
+
+Summarizing we get templates that acts like formating elements as well as action elements that can as well load more templates. "thisNode" and "thisElement" are key vars that in a template referres to: "thisNode" -> the actual node and "thisElement" -> the element above the script, that for the menu.php example is the anchor or A tag element.
 
 ## 6. The index.php.
 
