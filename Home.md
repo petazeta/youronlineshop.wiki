@@ -11,6 +11,6 @@
 * [Developers Manual (Advanced)](./Developers-Manual-(Advanced))
 * [Online Demo](./Online-Demo)
 * [YouTube Demo](./Web-Administration-Demo-Video)
-* [Free Online Web](./Free-Online-Web)
+* [Online Web Hosting](./Online-Web-Hosting)
 * [Help Forums](https://sourceforge.net/p/youronlineshop/discussion/)
 * [A new feature project report (Advanced)](./shipp)
