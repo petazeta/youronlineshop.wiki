@@ -5,6 +5,6 @@
 * [Developers Manual (Advanced)](./Developers-Manual-(Advanced))
 * [Online Demo](./Online-Demo)
 * [YouTube Demo](./Web-Administration-Demo-Video)
-* [Free Online Web](./Free-Online-Web)
+* [Online Web - Hosting](./Free-Online-Web)
 * [Help Forums](https://sourceforge.net/p/youronlineshop/discussion/)
 * [Shipping facility project report](./shipp)
