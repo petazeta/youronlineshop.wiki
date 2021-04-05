@@ -1,1 +1,1 @@
-Easy Ajax WYSIWYG Shopping Cart
+E-commerce Shopping Cart
